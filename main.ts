@@ -1,3 +1,9 @@
+// Sunset Catch — mancing santai sembilan puluh detik di bawah langit senja.
+// Entrypoint ini sengaja tipis: tugasnya cuma mengantar folder game/ dan
+// tangkapan layar ke folder output, lalu membiarkan dossier.json yang bicara
+// ke juri. Semua keseruannya — lempar umpan, sentakan tanda seru, gulungan
+// zona hijau, sampai log tangkapan dan pasar pelabuhan — hidup di
+// game/index.html, bukan di berkas ini.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -174,4 +180,14 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     ...found.map((line) => `  ${line}`),
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
+}
+
+// Ringkasan Sunset Catch: hitung tangkapan layar yang benar-benar sampai di
+// output (bukan yang dijanjikan folder sumber), supaya log lokal langsung
+// ketahuan kalau ada gambar yang hilang di tengah jalan.
+const sunsetShots = existsSync(join(out, 'screenshots'))
+  ? readdirSync(join(out, 'screenshots')).filter((name) => !name.startsWith('.')).length
+  : 0;
+if (process.exitCode !== 1) {
+  console.log(`Sunset Catch siap diantar: game/ tersalin, ${sunsetShots} screenshot ikut, dossier.json tertulis di ${out}. Selamat mancing sebelum matahari tenggelam!`);
 }
